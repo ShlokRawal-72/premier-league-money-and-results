@@ -1,0 +1,6 @@
+.Rhistory
+.RData
+.Rproj.user/
+rsconnect/
+*.html
+.DS_Store

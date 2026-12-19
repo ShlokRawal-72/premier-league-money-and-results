@@ -1,0 +1,135 @@
+---
+title: "Can You Buy Your Way to Safety?"
+subtitle: "Money, playing style and newly arrived clubs in the Premier League, 2016/17 to 2024/25"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+runtime: shiny
+---
+
+```{css, echo = FALSE}
+body { background-color: #FAFAF7; color: #1B1B1B; font-size: 17px; line-height: 1.6; }
+h1, h2, h3 { color: #1B1B1B; font-weight: 700; }
+.container-fluid, .main-container { max-width: 980px; }
+.desc { font-style: italic; color: #444444; font-size: 15px; }
+.takeaway { border-left: 5px solid #0072B2; padding-left: 14px; margin: 18px 0; }
+```
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
+                      fig.width = 9.5, fig.height = 5.8, out.width = "100%")
+library(shiny)
+source("plots.R")     # builds p1 ... p8 (see plots.R)
+```
+
+Every season, three clubs fall out of the Premier League and three arrive. Meanwhile a handful of clubs spend hundreds of millions of euros every summer. This post asks a simple question with a messier answer than it first seems: **does money buy safety, and what else separates the clubs at the top from the clubs at the bottom?**
+
+It uses data on all 20 clubs in each of nine seasons (180 club-seasons): final tables, playing statistics and transfer spending. Two things to know up front. The 2024/25 table and transfer files are empty or partial, so anything involving points covers 2016/17 to 2023/24. And a few stats had to be cleaned: four club-seasons had every statistic recorded as zero, and expected goals (xG) is only complete for 2024/25. Those problems are marked wherever they matter.
+
+Throughout, **colour and shape always mean the same thing**: blue squares are top-four finishers, grey circles are mid-table, and orange triangles are relegation-zone finishers.
+
+# Part 1: Money
+
+## Do the big spenders finish higher?
+
+```{r p1, fig.alt = "Jittered box plots of yearly transfer spending for clubs finishing top four, mid-table and in the relegation zone, on a log scale. The median spend is about 278 million euros for top four, 155 million for mid-table and 67 million for relegation-zone clubs. Chelsea in 2022/23 is labelled as the highest spender at 1,100 million euros."}
+p1
+```
+
+Yes, on average. The typical top-four club spent about **€278m**, the typical mid-table club about **€155m**, and the typical relegated club about **€67m**. But look at the overlap. The mid-table group stretches from tiny budgets to the single biggest spend in the data: **Chelsea in 2022/23, €1.1 billion, for 44 points**.
+
+## Does it hold up season by season?
+
+Press play and watch the seasons change. Each dot is a club; hover for the details.
+
+```{r p2}
+p2
+```
+
+<p class="desc">Text description: an animated scatter plot of transfer spend (x, log scale) against points (y), one frame per season from 2016/17 to 2023/24. Across every frame the dots drift up and to the right, with blue squares clustered top-right and orange triangles bottom-left, but there is always a spread of clubs at similar spend with very different points.</p>
+
+The pattern is stable: orange triangles sit low and to the left in every season, blue squares sit high and to the right. The relationship is real but loose. At any given spend there is a wide spread of points, which is the next question.
+
+## Who gets more than their money's worth?
+
+```{r p3}
+p3
+```
+
+<p class="desc">Text description: an interactive scatter plot of each club's average yearly spend (x, log scale) against its average points per season (y), with a dashed trend line. Point size shows the number of seasons in the data. Liverpool and Manchester City sit far above the line; Chelsea and Leeds sit well below it. Hover over any point for the club's numbers.</p>
+
+Fit a line through every club's average and ask who sits far from it. **Liverpool** collected about 22 more points per season than its budget predicts and **Manchester City** about 19 more. **Leeds** (about 14 fewer) and **Chelsea** (about 11 fewer) did worse than their spending suggested. Money explains a lot, but not everything.
+
+<div class="takeaway">**Part 1 takeaway:** spending is linked to finishing higher, but it is a loose link. Some clubs convert money into points far better than others.</div>
+
+# Part 2: Strengths
+
+## What does a good team actually look like?
+
+```{r p4, fig.alt = "Scatter plot of goals scored against goals conceded for every club-season from 2016/17 to 2023/24, with the defence axis flipped so that up means fewer goals conceded. Blue square top-four clubs cluster in the top-right, strong at both ends. Orange triangle relegation-zone clubs cluster in the bottom-left, weak at both ends. Grey mid-table clubs sit in between."}
+p4
+```
+
+Strong teams are not one-sided. Top-four teams cluster where goals scored are high and goals conceded are low; relegation candidates sit in the opposite corner. In 29 of the 32 top-four seasons the club scored more and conceded fewer goals than the league median, and in 19 of the 24 relegation-zone seasons it did the opposite.
+
+## What do they do differently?
+
+```{r p5, fig.height = 5.4, fig.alt = "Heat map with eleven playing statistics as rows and three finish groups as columns. Top-four clubs are well above average on passes and shots (about plus 1.4 standard deviations) and well below average on clearances and blocks (about minus 1.2). Relegation-zone clubs show the opposite pattern: below average on shots (minus 1.0) and above average on clearances and blocks (about plus 0.7). Mid-table clubs are close to average on everything."}
+p5
+```
+
+The heat map separates two styles. Top-four clubs are far above average on **passes and shots** (about 1.4 standard deviations) and far below average on **clearances and blocks** (about 1.2 below). Clubs in the relegation zone are the mirror image: fewer shots, more defending. In other words, teams at the top mostly have the ball and teams at the bottom mostly react to it.
+
+## Were the newcomers just unlucky?
+
+```{r p6, fig.height = 6.2, fig.alt = "Scatter plot of expected goals against actual goals for the 20 clubs in 2024/25, with a dashed diagonal where goals equal expected goals. Nottingham Forest and Wolves are well above the line, while Crystal Palace and Manchester United are well below it. The three newly arrived clubs, Southampton, Leicester and Ipswich, sit at the bottom-left, with the lowest xG and the fewest goals in the league."}
+p6
+```
+
+Expected goals measures the quality of chances a team created. In 2024/25, Nottingham Forest (+11.5 goals over xG) and Wolves (+9.8) scored well above their chances, while Crystal Palace (-10.4) and Manchester United (-9.5) scored well below them. But the three newly arrived clubs, **Southampton, Leicester and Ipswich, were not unlucky**: they had the three lowest xG totals *and* the three lowest goal totals in the league. They simply did not create enough.
+
+<div class="takeaway">**Part 2 takeaway:** good teams are good at both ends and control the ball; the weakest teams defend a lot and create little.</div>
+
+# Part 3: The newly arrived
+
+```{r p7, fig.height = 5.2, fig.alt = "Stacked bar chart of final finish for established and newly arrived clubs. Of 136 established club-seasons, 32 (24%) finished top four, 92 (68%) mid-table and 12 (9%) in the relegation zone. Of 24 newly arrived club-seasons, none finished top four, 12 (50%) finished mid-table and 12 (50%) in the relegation zone."}
+p7
+```
+
+Established clubs finished in the relegation zone in about 1 season in 11. For newly arrived clubs it was **1 in 2**, and none reached the top four.
+
+## Can a newly arrived club spend its way out of trouble?
+
+```{r p8, fig.height = 6.2, fig.alt = "Scatter plot of transfer spend against points for newly arrived clubs, with a dashed line at about 36 points marking the usual safety level. All seven newly arrived clubs that spent under 80 million euros finished in the relegation zone and below the line. Clubs spending more are mixed: some are comfortably mid-table, but Middlesbrough, Fulham in 2018/19 and Burnley in 2023/24 still went down."}
+p8
+```
+
+Partly. Every newly arrived club that spent **under about €80m (seven of seven)** went straight back down. Above that, spending helps but guarantees nothing: Middlesbrough (2016/17), Fulham (2018/19) and Burnley (2023/24) all spent over €100m and still went down.
+
+<div class="takeaway">**Part 3 takeaway:** newly arrived clubs face much worse odds, and a small budget makes the odds close to hopeless.</div>
+
+# Explore it yourself
+
+## Club profile
+
+Pick any club (and optionally a second) and any statistic to see how it compares with the league across the seasons.
+
+```{r app1}
+shinyAppFile("app1.R", options = list(height = "820px"))
+```
+
+## Money vs results
+
+Filter by season and by club type, switch the money and result measures, and click any point to identify it.
+
+```{r app2}
+shinyAppFile("app2.R", options = list(height = "900px"))
+```
+
+# What it adds up to
+
+Money matters, but loosely: it separates the top four from the bottom, yet some clubs get far more out of it than others. What the best teams have in common is balance and control of the ball. And for the clubs that just arrived, the odds are stacked against them, especially if the budget is small.
+
+<p class="desc">Data notes: 2024/25 has no final table or complete transfer data, so points-based charts stop at 2023/24. Five club-seasons are missing transfer data. Four club-seasons with all-zero statistics were treated as missing. The shots-on-target column was dropped because it equals exactly half of shots in every row. Sources and design notes are in the accompanying document.</p>
